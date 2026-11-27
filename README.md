@@ -1,38 +1,28 @@
-# 🎓 NMU StudyMate - University Learning Portal
-![Banner](./assets/images/banner.png)
+# NMU StudyMate
 
-A lightweight academic platform for New Mansoura University students and professors to manage courses, materials, and discussions.
+Prototype of a study portal for university students: login, a dashboard with enrolled-course count and upcoming assignments, a course list, a weekly schedule, a profile page and a study chatbot.
 
-## 🌟 Features
-### 👨‍🎓 Students
-- View enrolled courses
-- Download lecture materials (PDFs, Videos)
-- Participate in course discussions
-- Receive deadline notifications
+**Status: unfinished prototype. It does not run as committed.** Known gaps, so nobody loses time on them:
 
-### 👨‍🏫 Professors
-- Upload course materials
-- Create/manage deadlines
-- Moderate discussions
-- Track student engagement
+- The Flask app (`app.py`) looks for its pages in a `templates/` folder, but the HTML files sit in the repository root, so the first request fails with `TemplateNotFound`.
+- `study_mate.db` is committed with no tables. `init_db.py` builds the schema and seed data, but it hashes passwords with SHA-256 while `app.py` checks them with Werkzeug, so seeded accounts cannot log in.
+- `app.secret_key` is a placeholder and must be replaced before any real use.
+- The chatbot (`chatbot.js`) answers from sample data written in the script, not from the database.
+- There is no `requirements.txt`. The code needs `flask`.
 
-### ⚙️ Admins
-- Manage user accounts
-- Monitor system activity
-- Generate reports
+## What the code contains
 
-## 🖥️ Live Demo
-[![Demo Video](./assets/images/thumbnail.png)](https://youtu.be/demo-link)  
-*Click image to watch 2-minute demo*
+| File | What it does |
+|---|---|
+| `app.py` | Flask routes: login, logout, dashboard, courses, schedule, profile |
+| `init_db.py` | SQLite schema (users, courses, enrollments, assignments) and seed data |
+| `*.html`, `*.css`, `*.js` | Login, dashboard, courses, schedule, profile, chat and chatbot pages |
+| `settings.json` | Live Server port for local front-end work |
 
-## 🛠️ Tech Stack
-| Frontend | Backend Simulation | Tools |
-|----------|--------------------|-------|
-| HTML5    | localStorage       | Git   |
-| CSS3     | JSON Server        | Figma |
-| JavaScript | Mock API         | Trello|
+Features from an earlier version of this README that are not in the code, and are therefore not claimed: course discussions, deadline notifications, lecture file uploads, admin reports. There is no demo video.
 
-## 🚀 Installation
-1. Clone repository:
-   ```bash
-   git clone https://github.com/marwans111/nmu-studymate.git
+## Next steps
+
+1. Move the HTML files into `templates/` and the CSS and JS into `static/`.
+2. Use one password-hashing method in `init_db.py` and `app.py`.
+3. Replace the secret key and add `requirements.txt`.
