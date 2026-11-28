@@ -26,3 +26,27 @@ Features from an earlier version of this README that are not in the code, and ar
 1. Move the HTML files into `templates/` and the CSS and JS into `static/`.
 2. Use one password-hashing method in `init_db.py` and `app.py`.
 3. Replace the secret key and add `requirements.txt`.
+
+## Screenshots
+
+Rendered from the repo's own HTML pages. The dashboard, courses and schedule pages ship with hardcoded demo content (sample student "Malak", sample courses and dates), which is what the screenshots show.
+
+The NMU-branded sign-in page:
+
+![Sign-in page](docs/screenshots/login.png)
+
+Dashboard overview with course, assignment, class and GPA cards:
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+Course list with progress bars:
+
+![Courses page](docs/screenshots/courses.png)
+
+Weekly schedule table:
+
+![Schedule page](docs/screenshots/schedule.png)
+
+AI study assistant chat page:
+
+![AI assistant](docs/screenshots/ai-assistant.png)
