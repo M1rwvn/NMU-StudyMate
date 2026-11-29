@@ -382,12 +382,20 @@
         <p>Use your NMU credentials to access your account</p>
       </div>
       
-      <form class="login-form" action="dashboard.html">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert" style="background:#fdecea;color:#a03232;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:14px;">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form class="login-form" method="post" action="{{ url_for('login') }}">
         <div class="form-group">
           <label for="email">University Email</label>
           <div style="position: relative;">
             <i class="fas fa-envelope input-icon"></i>
-            <input type="email" id="email" class="form-control input-with-icon" placeholder="student@nmu.edu.eg" required>
+            <input type="email" id="email" name="email" class="form-control input-with-icon" placeholder="student@nmu.edu.eg" required>
           </div>
         </div>
         
@@ -395,7 +403,7 @@
           <label for="password">Password</label>
           <div style="position: relative;">
             <i class="fas fa-lock input-icon"></i>
-            <input type="password" id="password" class="form-control input-with-icon" placeholder="Enter your password" required>
+            <input type="password" id="password" name="password" class="form-control input-with-icon" placeholder="Enter your password" required>
             <i class="fas fa-eye password-toggle" id="togglePassword"></i>
           </div>
         </div>

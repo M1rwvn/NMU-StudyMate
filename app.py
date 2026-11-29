@@ -1,10 +1,35 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from werkzeug.security import generate_password_hash, check_password_hash
+import os
 import sqlite3
 from functools import wraps
 
-app = Flask(__name__)
+import init_db
+
+app = Flask(__name__, template_folder='.')
 app.secret_key = 'your_secret_key_here'
+
+
+def ensure_database():
+    """Build and seed study_mate.db when it is missing or has no tables.
+
+    The committed study_mate.db is an empty file, so without this the first
+    query fails with 'no such table: users'.
+    """
+    path = 'study_mate.db'
+    if not os.path.exists(path):
+        init_db.create_database()
+        return
+    conn = sqlite3.connect(path)
+    has_users = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='users'"
+    ).fetchone()
+    conn.close()
+    if not has_users:
+        init_db.create_database()
+
+
+ensure_database()
 
 # دالة للتحقق من تسجيل الدخول
 def login_required(f):
@@ -21,8 +46,8 @@ def login_required(f):
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form['email']
-        password = request.form['password']
+        email = request.form.get('email', '').strip()
+        password = request.form.get('password', '')
         
         conn = sqlite3.connect('study_mate.db')
         c = conn.cursor()
@@ -123,6 +148,22 @@ def profile():
                          user=user,
                          courses_count=stats[0],
                          avg_progress=stats[1])
+
+# صفحات الدردشة والمجتمع
+@app.route('/chat')
+@login_required
+def chat():
+    return render_template('chat.html')
+
+@app.route('/community')
+@login_required
+def community():
+    return render_template('chat.html')
+
+@app.route('/chatbot')
+@login_required
+def chatbot():
+    return render_template('chatbot.html')
 
 # تسجيل الخروج
 @app.route('/logout')
